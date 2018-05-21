@@ -13,6 +13,7 @@ settings_loader.oxt
 - [manifest.xml](#manifestxml)
 - [description.xml](#descriptionxml)
 - [XCU files](#xcu-files)
+- [Building .oxt extension](#building-oxt-extension)
 
 ### manifest.xml
 The manifest.xml file contains a list of all the .xcu configuration files we are going to add:
