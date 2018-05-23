@@ -22,6 +22,7 @@ Some differences can be easily pointed out from the previous comparison images. 
 
 ![customize_menubar](https://i.imgur.com/knW3txA.png)
 
+More info on Customize dialog on the TDF [wiki](https://wiki.documentfoundation.org/images/7/7f/0114GS34-CustomizingLibO.odt)
 As we can see, for every Menu entry, there can be a number of subentries. Each entry is a shortcut for an implemented function, or an installed macro from the macro Library (default/user implemented). Implemented Libreoffice functions are called "Dispatch commands". You can check out a list of them in the TDF [wiki](https://wiki.documentfoundation.org/Development/DispatchCommands).
 
 We are going to select commands through the interface.
