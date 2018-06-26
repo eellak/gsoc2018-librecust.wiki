@@ -49,7 +49,7 @@ As we can see, inserting page numbering in LibreOffice Writer is not as simple a
 This addon adds page numbering on the current document. In order to access the current document, we use the following code:
 
 **Basic**
-```
+```vba
 Doc = ThisComponent
 ```
 **Python**
@@ -59,7 +59,7 @@ Doc = XSCRIPTCONTEXT.getDocument()
 Then we get access to the Undo Manager interface. This struct allows multiple edit actions to be included in one undo step in the undo stack giving the illusion that the whole page numbering process is just one step.
 
 **Basic**
-```
+```vba
 UndoManager = Doc.getUndoManager()
 ```
 **Python**
@@ -80,7 +80,7 @@ The dialog is saved and/or exported in `.xdl` format. This file will be included
 In order to fill components with data, one should first access the dialog. This is done using the following code:
 
 **Basic**
-```
+```vba
 	DialogLibraries.LoadLibrary("PageNumberingAddon")
 	oLib = DialogLibraries.GetByName("PageNumberingAddon")
 	myDlg = oLib.GetByName("PageNumberingDialog")
@@ -95,7 +95,7 @@ In order to fill components with data, one should first access the dialog. This 
 Notice that in Basic code, we include the dialog in the PageNumberingAddon library while in Python we use the dialogs, library. This is just a choice of ours, the user can choose to save dialogs in the desired library. In any case, accessing and editing components requires the use of dialog model.
 
 **Basic**
-```
+```vba
 oDialog1Model = oDlg.Model
 ```
 **Python**
@@ -109,7 +109,7 @@ For the sake of completeness, the steps followed to create a top window listener
 Creating and attaching a Top Window Listener has a standardized character for both implementations.
 
 **Basic**
-```
+```vba
 sub main()
 	oListenerTop = createUnoListener("TopListen_", "com.sun.star.awt.XTopWindowListener")
 	oDlg.addTopWindowlistener(oListenerTop)
@@ -139,6 +139,8 @@ end sub
 ```
 **Python**
 ```Python
+from com.sun.star.awt import XTopWindowListener
+
 class oListenerTop_Class(XTopWindowListener, unohelper.Base):
     def __init__(self,):
         self.doc = None
@@ -181,3 +183,4 @@ def main(*args):
     #Remove top window listener
     dlg.removeTopWindowListener(oListenerTop)
 ```
+Both implementations require the definition of certain methods-functions for the interface **XTopWindowListener**. However, for Basic the listener is create with createUnoListener(Arg1,"com.sun.star.awt.XTopWindowListener") where Arg1 is the prefix used for this listener's methods, while for Python a class that implements the interface (and its parents requirements). 
