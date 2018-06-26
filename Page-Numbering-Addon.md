@@ -29,3 +29,16 @@ In addition to these, Basic coding standards do not appeal to new programmers. T
 * [Ask LibreOffice](https://ask.libreoffice.org/en/questions/)     
 
 Taking into consideration all of the following points, we decided to prototype our addons using Basic macro scripting and then port the implementation to Python for the finalized version.
+
+## Description of mechanism
+Hereupon, we will outline the algorithm that is followed to insert page numbering in current document. In order to better explain the whole procedure we should state the steps that should be followed by a user to insert page numbering starting from the n-th page with offset of p.
+The first pages that will not have numbering should follow a page style different than the page style followed by the numbered pages. A page style extends to the next page break inserted by the user. The offset is defined while inserting a manual page break.
+1. The user decides what page style will be followed by each of the two ranges (numbered - not numbered). 
+2. The unnumbered range starts from the first page so this will be defined by clicking on the first page and assigning the correct page style (assuming this is the Standard Page Style).
+3. Creation of numbered range page style. Frequently, the user just wants a standard page style with a footer enabled. This requires the support for copying and cloning page styles or style inheritance that is not, at the time of wiki compiling, an implemented feature. We tackle this particular problem by creating a new style and copying the whole property set(more on this including later).
+4. Then a manual break is inserted by Insert->Manual Break menu option. As style in the dropdown we define the newly created one.
+5. On the same dialog the "Change page number" option is enabled and p is inserted as value.
+
+It is often for documents to require two or more page numbering ranges. This procedure is followed for every numbered range and a new page style is created for every range.
+
+As we can see, inserting page numbering in LibreOffice is not as simple as it should be.          
