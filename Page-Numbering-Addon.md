@@ -38,8 +38,68 @@ The first pages that will not have numbering should follow a page style differen
 3. Creation of numbered range page style. Frequently, the user just wants a standard page style with a footer enabled. This requires the support for copying and cloning page styles or style inheritance that is not, at the time of wiki compiling, an implemented feature. We tackle this particular problem by creating a new style and copying the whole property set(more on this including later).
 4. Then a manual break is inserted by Insert->Manual Break menu option. As style in the dropdown we define the newly created one.
 5. On the same dialog the "Change page number" option is enabled and p is inserted as value.
+6. THe user should edit the footer and add a "Page Number" field.
 
 It is often for documents to require two or more page numbering ranges. This procedure is followed for every numbered range and a new page style is created for every range.
 
 As we can see, inserting page numbering in LibreOffice Writer is not as simple as it should be.
 
+## Connection between user steps and code
+### Access current document
+This addon adds page numbering on the current document. In order to access the current document, we use the following code:
+
+**Basic**
+```
+Doc = ThisComponent
+```
+**Python**
+```Python
+Doc = XSCRIPTCONTEXT.getDocument()
+```
+Then we get access to the Undo Manager interface. This struct allows multiple edit actions to be included in one undo step in the undo stack giving the illusion that the whole page numbering process is just one step.
+
+**Basic**
+```
+UndoManager = Doc.getUndoManager()
+```
+**Python**
+```Python
+UndoManager = Doc.getUndoManager()
+```
+### Creating dialogs
+Now is the time to initialize the graphical end of the addon, so as to get input for the numbering. We choose to edit and create a new dialog using the included dialog editor (Tools->Macros->Organize Dialogs...). Available dialog elements are documented in the OpenOffice [wiki](https://wiki.openoffice.org/wiki/Documentation/BASIC_Guide/Control_Elements). 
+Our dialog consists of: 
+* Eight labels, one for each component
+* Two Buttons (OK and Cancel)
+* Two Combo Box elements (Decor and Type)
+* Three List Box elements (Alignment, Position and Font)
+* Three Numeric Fields (Size, First Page and Page Offset)
+
+The dialog is saved and/or exported in `.xdl` format. This file will be included and installed with the final extension.
+
+In order to fill components with data, one should first access the dialog. This is done using the following code:
+
+**Basic**
+```
+	DialogLibraries.LoadLibrary("PageNumberingAddon")
+	oLib = DialogLibraries.GetByName("PageNumberingAddon")
+	myDlg = oLib.GetByName("PageNumberingDialog")
+	oDlg = CreateUnoDialog(myDlg)
+```
+**Python**
+```Python
+    psm = uno.getComponentContext().ServiceManager
+    dp = psm.createInstance("com.sun.star.awt.DialogProvider")
+    dlg = dp.createDialog("vnd.sun.star.script:dialogs.PageNumberingDialog?location=application")
+```
+Notice that in Basic code, we include the dialog in the PageNumberingAddon library while in Python we use the dialogs, library. This is just a choice of ours, the user can choose to save dialogs in the desired library. In any case, accessing and editing components requires the use of dialog model.
+
+**Basic**
+```
+oDialog1Model = oDlg.Model
+```
+**Python**
+```Python
+oDialog1Model = dlg.Model
+```
+During prototyping of the addon (Basic implementation), we initiated the dialog fields using a [top window listener](https://api.libreoffice.org/docs/idl/ref/interfacecom_1_1sun_1_1star_1_1awt_1_1XTopWindowListener.html). This fires the execution of certain functions when an event such as "window minimized" is traced. A flag is used to check whether the dialog was closed, canceled or the data is valid and further execution is mandatory. However, during Python porting, we choose to initialize all fields and respective data before executing the dialog.    
