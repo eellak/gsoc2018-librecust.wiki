@@ -103,3 +103,81 @@ oDialog1Model = oDlg.Model
 oDialog1Model = dlg.Model
 ```
 During prototyping of the addon (Basic implementation), we initiated the dialog fields using a [top window listener](https://api.libreoffice.org/docs/idl/ref/interfacecom_1_1sun_1_1star_1_1awt_1_1XTopWindowListener.html). This fires the execution of certain functions when an event such as "window minimized" is traced. A flag is used to check whether the dialog was closed, canceled or the data is valid and further execution is mandatory. However, during Python porting, we choose to initialize all fields and respective data before executing the dialog.    
+
+For the sake of completeness, the steps followed to create a top window listener are described.
+### Creating a Top Window Listener
+Creating and attaching a Top Window Listener has a standardized character for both implementations.
+
+**Basic**
+```
+sub main()
+	oListenerTop = createUnoListener("TopListen_", "com.sun.star.awt.XTopWindowListener")
+	oDlg.addTopWindowlistener(oListenerTop)
+REM remove top window listener
+        oDlg.removeTopWindowListener(oListenerTop)
+end sub 
+sub TopListen_WindowClosing
+end sub
+sub  TopListen_windowOpened(e As Object)
+REM Initialization of dialog components (Dropdown listboxes, Numeric fields and Others)
+REM In order to get the dialog model execute the following
+	oDialog = e.Source	
+	oDialogModel = oDialog.Model  'Load the Model of the Dialog
+end sub
+sub  TopListen_windowClosed(e As Object)
+end sub
+sub TopListen_windowMinimized(e As Object)
+end sub
+sub  TopListen_windowNormalized(e As Object)
+end sub
+sub  TopListen_windowActivated(e As Object)
+end sub
+sub  TopListen_windowDeactivated(e As Object)
+end sub
+sub  TopListen_disposing
+end sub
+```
+**Python**
+```Python
+class oListenerTop_Class(XTopWindowListener, unohelper.Base):
+    def __init__(self,):
+        self.doc = None
+
+    def setDocument(self, doc):
+        self.doc = doc
+
+# XModifyListener
+    def windowOpened(self, oEvent):
+        pass
+
+    def windowClosed(self, oEvent):
+        pass
+
+    def windowClosing(self, oEvent):
+        pass
+
+    def windowMinimized(self, oEvent):
+        pass
+
+    def windowNormalized(self, oEvent):
+        pass
+
+    def windowActivated(self, oEvent):
+        pass
+
+    def windowDeactivated(self, oEvent):
+        pass
+
+# parent-interface XEventListener
+    def disposing(self, oEvent):
+        pass  # normally not needed, but should be callable anyway
+
+def main(*args):
+    # Notice that the listener is attached to dialog not dialog model
+    oListenerTop = oListenerTop_Class()
+    oListenerTop.setDocument(Doc)
+    dlg.addTopWindowListener(oListenerTop)
+
+    #Remove top window listener
+    dlg.removeTopWindowListener(oListenerTop)
+```
