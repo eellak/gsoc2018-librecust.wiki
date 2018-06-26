@@ -30,7 +30,7 @@ In addition to these, Basic coding standards do not appeal to new programmers. T
 
 Taking into consideration all of the following points, we decided to prototype our addons using Basic macro scripting and then port the implementation to Python for the finalized version.
 
-## Description of mechanism
+## Algorithm description
 Hereupon, we will outline the algorithm that is followed to insert page numbering in current document. In order to better explain the whole procedure we should state the steps that should be followed by a user to insert page numbering starting from the n-th page with offset of p.
 The first pages that will not have numbering should follow a page style different than the page style followed by the numbered pages. A page style extends to the next page break inserted by the user. The offset is defined while inserting a manual page break.
 1. The user decides what page style will be followed by each of the two ranges (numbered - not numbered). 
@@ -41,4 +41,5 @@ The first pages that will not have numbering should follow a page style differen
 
 It is often for documents to require two or more page numbering ranges. This procedure is followed for every numbered range and a new page style is created for every range.
 
-As we can see, inserting page numbering in LibreOffice is not as simple as it should be.          
+As we can see, inserting page numbering in LibreOffice Writer is not as simple as it should be.
+
