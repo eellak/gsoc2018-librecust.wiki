@@ -88,11 +88,13 @@ class oListenerTop_Class(XTopWindowListener, unohelper.Base):
 
 ```       
 The listener constructor is where, exploiting python function polymorphism, different arguments, after `self` can be passed. For defined by the interface functions the required arguments are included in the official interface documentation pages. As we can see in the Basic implementation, access to the window/dialog that the event took place is given through the `e` argument that is of type [EventObject](https://api.libreoffice.org/docs/idl/ref/structcom_1_1sun_1_1star_1_1lang_1_1EventObject.html).
-   
+
 Every LibreOffice listener is implemented using the aformentioned procedure. Next, some examples of different event listeners used in the `AutoText addon` and implemented in Python are shown:
 
 ## Mouse listeners
 ```Python
+from com.sun.star.awt import XMouseListener
+
 class MouseListener(unohelper.Base, XMouseListener):
 
     def __init__(self, ctx):
@@ -129,4 +131,57 @@ class MouseListener(unohelper.Base, XMouseListener):
 
     def mouseExited():
 pass
+```
+
+## Action listeners
+```Python
+from com.sun.star.awt import XActionListener
+
+class ActionListener(unohelper.Base, XActionListener):
+
+    def __init__(self, ctx, child):
+        self.ctx = ctx
+        self.child = child # Pass child to get access to sub-window elements
+
+    def disposing(self, ev):
+        pass
+
+    # XActionListener
+    def actionPerformed(self, ev):
+        dialog = ev.Source.getContext()
+        action_command = ev.ActionCommand
+
+        if action_command == "InsertAutoText":
+           	# DO SOME STUFF
+        if action_command == "AddSelectedAutoText":
+            # DO SOME STUFF
+
+        if action_command == "MoreDispatch":
+            # DO SOME STUFF
+```
+
+## Window resize listeners
+```Python
+from com.sun.star.awt import XWindowListener
+
+class WindowResizeListener(unohelper.Base, XWindowListener):
+
+    def __init__(self, dialog):
+        self.dialog = dialog
+
+    def disposing(self, ev):
+        pass
+
+    # XWindowListener
+    def windowMoved(self, ev):
+        pass
+    def windowShown(self, ev):
+        pass
+    def windowHidden(self, ev):
+        pass
+
+    def windowResized(self, ev):
+        # extends inner window to match with the outer window
+        if self.dialog:
+			self.dialog.setPosSize(0, 0, ev.Width, ev.Height, SIZE)
 ```
