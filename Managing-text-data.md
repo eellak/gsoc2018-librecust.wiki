@@ -2,11 +2,11 @@
 In order to apply text changes and traverse text data, the main iterators used by LibreOffice/OpenOffice are named cursors, in correspondence to the UI cursors in text editing.
 
 For this addon, two kinds of cursors are used:
-* [View Cursor](https://wiki.openoffice.org/wiki/Writer/API/View_cursor)
-* Text Cursor
+* [View Cursor](https://github.com/eellak/gsoc2018-librecust/wiki/Managing-text-data#view-cursors), [official wiki](https://wiki.openoffice.org/wiki/Writer/API/View_cursor)
+* [Text Cursor](https://github.com/eellak/gsoc2018-librecust/wiki/Managing-text-data#text-cursors)
 
 
-## View Cursor
+## View Cursors
 A view cursor, in terms of LO/OO API, is used to move across the page layout. This cursor is equivalent to the cursor shown in the UI. For this purpose, only one View cursor is instantiated in scripts, as one cursor is show to the user while editing a document. In this extension, we use View cursors to change page properties, while moving across pages, adding manual page breaks and altering page styles. 
 
 View cursor reference in Basic and Python:
