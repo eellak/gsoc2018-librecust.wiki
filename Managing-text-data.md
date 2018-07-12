@@ -153,4 +153,5 @@ NumberingDecorationComboBoxText = oDialog1Model.getByName(
 ```
 
 More on Cursors on Andrew Pitonyak ’s [OpenOffice.org Macros Explained](http://www.pitonyak.org/book/) book 
+
 [1] Andrew Pitonyak ’s [OpenOffice.org Macros Explained](http://www.pitonyak.org/book/) book
