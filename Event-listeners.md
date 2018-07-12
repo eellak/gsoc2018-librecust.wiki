@@ -87,3 +87,46 @@ class oListenerTop_Class(XTopWindowListener, unohelper.Base):
         pass  # normally not needed, but should be callable anyway
 
 ```       
+The listener constructor is where, exploiting python function polymorphism, different arguments, after `self` can be passed. For defined by the interface functions the required arguments are included in the official interface documentation pages. As we can see in the Basic implementation, access to the window/dialog that the event took place is given through the `e` argument that is of type [EventObject](https://api.libreoffice.org/docs/idl/ref/structcom_1_1sun_1_1star_1_1lang_1_1EventObject.html).
+   
+Every LibreOffice listener is implemented using the aformentioned procedure. Next, some examples of different event listeners used in the `AutoText addon` and implemented in Python are shown:
+
+## Mouse listeners
+```Python
+class MouseListener(unohelper.Base, XMouseListener):
+
+    def __init__(self, ctx):
+        self.ctx = ctx
+
+    def disposing(self, ev):
+        pass
+
+    # XActionListener
+    def mousePressed(self, ev):
+        dialog = ev.Source.getContext()
+        action_command = ev
+        smgr = self.ctx.ServiceManager
+
+        auto_list = dialog.getControl("SavedAutotext")
+        selected_pos= auto_list.getSelectedItemPos()
+        psm = uno.getComponentContext().ServiceManager
+        dps = psm.createInstance("com.sun.star.text.AutoTextContainer")
+
+        oRange = dps.getByName("mytexts")
+
+        selected_autotext = oRange.getByIndex(selected_pos)
+        #getString
+
+        preview_label = dialog.getControl("PreviewLabel")
+
+        preview_label.setText(selected_autotext.getString())
+
+    def mouseReleased():
+        pass
+
+    def mouseEntered():
+        pass
+
+    def mouseExited():
+pass
+```
