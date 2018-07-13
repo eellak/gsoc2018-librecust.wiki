@@ -6,6 +6,7 @@
   * [Toolbar customization](https://github.com/eellak/gsoc2018-librecust/wiki/Toolbar-customization)
 * Extension development
   * [Page Numbering Addon](https://github.com/eellak/gsoc2018-librecust/wiki/Page-Numbering-Addon)
+  * [Coding Workflow](https://github.com/eellak/gsoc2018-librecust/wiki/Coding-workflow)
   * [Debugging](https://github.com/eellak/gsoc2018-librecust/wiki/Debugging)
 * LibreOffice API
   * [Managing text data through API](https://github.com/eellak/gsoc2018-librecust/wiki/Managing-text-data)
