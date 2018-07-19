@@ -8,6 +8,7 @@
   * [Page Numbering Addon](https://github.com/eellak/gsoc2018-librecust/wiki/Page-Numbering-Addon)
   * [Coding Workflow](https://github.com/eellak/gsoc2018-librecust/wiki/Coding-workflow)
   * [Debugging](https://github.com/eellak/gsoc2018-librecust/wiki/Debugging)
+  * [Localization](https://github.com/eellak/gsoc2018-librecust/wiki/Localization)
 * LibreOffice API
   * [Managing text data through API](https://github.com/eellak/gsoc2018-librecust/wiki/Managing-text-data)
   * [Event Listeners](https://github.com/eellak/gsoc2018-librecust/wiki/Event-listeners)

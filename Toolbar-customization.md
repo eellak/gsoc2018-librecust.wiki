@@ -4,7 +4,7 @@
 With the term toolbar we refer to the menu located on top of the main editor view, right under the [menubar](https://github.com/eellak/gsoc2018-librecust/wiki/Menubar-customization). Toolbars consist of specific menu elements including buttons and dropdown menus as shown above.
 
 ## The LibreOffice toolbar implementation
-LIbreOffice implements toolbars in a flexible form. More than one of them can be visible at the same window. They can span in full width vertically and horizontally being in docked or floating state. Users can move and rearrange toolbars using drag and drop events. Depending on the LibreOffice version, there are predefined toolbaes with their configuration defined, once again, in .xml files located at the installation directory.
+LibreOffice implements toolbars in a flexible form. More than one of them can be visible at the same window. They can span in full width vertically and horizontally being in docked or floating state. Users can move and rearrange toolbars using drag and drop events. Depending on the LibreOffice version, there are predefined toolbaes with their configuration defined, once again, in .xml files located at the installation directory.
 
 ## Customizing toolbars
 It is highly recommended to avoid fiddling with installation default configuration files, so the same customization mechanism as with the menubars is followed. A [User Profile](https://wiki.documentfoundation.org/UserProfile) directory holds the configuration files for each customized toolbar. These `.xml` files are located at the following path:
