@@ -4,7 +4,7 @@ Extensions should be available to as much users as possible, without assuming th
 ## l10n for string elements
 An important aspect, and the welcoming part of almost every extension (that should include one) is its user interface. In terms of LibreOffice/OpenOffice, this interface is called a dialog and these suites have implemented a dedicated editor for such interfaces, the so called Dialog Editor. Among other l10n approaches, developers seem to follow two:
 * Using l10n toolset as described in the [wiki](https://help.libreoffice.org/Basic/Translation_of_Controls_in_the_Dialog_Editor). Following this approach requires most elements to be statically included in the `.xdl` dialog description file.
-* Describing dialog elements giving them specific IDs and then defining details in main script. Following this approach allows for more flexibility mainly because elements are finaly generated dynamically and sophisticated l10n libraries can be used.
+* Describing dialog elements giving them specific IDs and then defining details in main script. Following this approach allows for more flexibility mainly because elements are finally generated dynamically and sophisticated l10n libraries can be used.
 
 During this project, we first followed the former approach. However, as the extensions started to scale, an approach with greater scalability and maintainability was essential so the latter was chosen. 
 
@@ -138,7 +138,7 @@ msgstr ""
 #... Rest of translateable strings go here
 ```
 
-More about the metadata located at the start of template files can be found in gnu.org [wiki](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html)
+More about the meta-data located at the start of template files can be found in gnu.org [wiki](https://www.gnu.org/software/gettext/manual/html_node/PO-Files.html)
 
 ### Creating directory tree for multiple locales
 After acquiring the template, the l10n developer must create a specific directory structure that will host specific translations. We created two translations, one for Greek (el) and one for English (en)

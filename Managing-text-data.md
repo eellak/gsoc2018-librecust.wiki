@@ -107,7 +107,7 @@ Num_Position object implements the [XText](https://api.libreoffice.org/docs/idl/
 
 ### Basic
 ```Basic
-‘ NumberingDecorationComboBox is a dialog element that provides a decoraton string value.
+‘ NumberingDecorationComboBox is a dialog element that provides a decoration string value.
 ‘ PageNumber is a specific field that represents page numbering LO struct. 
 
     Select Case NumberingDecorationComboBox.Text

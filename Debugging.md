@@ -6,7 +6,7 @@ Developing LibreOffice extensions is pretty difficult with all those terms like 
 * [MRI](https://extensions.libreoffice.org/extensions/mri-uno-object-inspection-tool)
 * [Xray](http://berma.pagesperso-orange.fr/index2.html)
 
-While most of developers prefer the MRI inspection tool, we weren't able to setup it properly so we used and followingly documented the alternative Xray tool.
+While most of developers prefer the MRI inspection tool, we weren't able to setup it properly so we used and afterwards documented the alternative Xray tool.
 
 ### Installing 
 In order to use Xray for either implementation (Basic, Python), installing the Xray extension is required following the next steps:

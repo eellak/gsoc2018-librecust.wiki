@@ -47,7 +47,7 @@ end sub
 sub  TopListen_disposing
 end sub
 ```
-In basic, there are no classes and objects so a prefix for the listeners's methods is required. As seen in the first argument of `createUnoListener()` we use the prefix `TopListen_*`. This is not the case with Python implementation that offers object oriented principles.
+In basic, there are no classes and objects so a prefix for the listener's methods is required. As seen in the first argument of `createUnoListener()` we use the prefix `TopListen_*`. This is not the case with Python implementation that offers object oriented principles.
 
 ### Python
 ```Python
@@ -89,7 +89,7 @@ class oListenerTop_Class(XTopWindowListener, unohelper.Base):
 ```       
 The listener constructor is where, exploiting python function polymorphism, different arguments, after `self` can be passed. For defined by the interface functions the required arguments are included in the official interface documentation pages. As we can see in the Basic implementation, access to the window/dialog that the event took place is given through the `e` argument that is of type [EventObject](https://api.libreoffice.org/docs/idl/ref/structcom_1_1sun_1_1star_1_1lang_1_1EventObject.html).
 
-Every LibreOffice listener is implemented using the aformentioned procedure. Next, some examples of different event listeners used in the `AutoText addon` and implemented in Python are shown:
+Every LibreOffice listener is implemented using the aforementioned procedure. Next, some examples of different event listeners used in the `AutoText addon` and implemented in Python are shown:
 
 ## Mouse listeners
 ```Python

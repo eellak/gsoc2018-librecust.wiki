@@ -66,7 +66,7 @@ A typical `.xcu` file is associated with a unique LibreOffice setting as shown b
 ```
 This file refers to the toolbar icon size setting, changing its value to 0 and finalizing the field so it cannot be changed by the user unless the extension is uninstalled. The steps for identifying and setting the configuration parameters are thoroughly analyzed on [TDF Wiki](https://wiki.documentfoundation.org/images/b/b0/LibreOffice_config_extension_writing.pdf). A straightforward view of the configuration registry is given by changing the setting manually, then checking registrymodifications.xcu file using any diff script that works well with XML files and searching the `oor:path` for the desired item at [libreoffice/core git](https://cgit.freedesktop.org/libreoffice/core/tree/officecfg/registry/schema/org/openoffice).
 
-We choose, until figuring out a better way, to set the desired toolbar settings not using embedded `.xcu` files but by writing directly to the registrymodifications.xcu which is by default located to specific [paths](https://wiki.documentfoundation.org/UserProfile). This is a fairly large XML document depending on saved settings that holds each and every user profile detail. Specific `<item>` entries have to be added for a number toolbar settings, arising the need for XML editing. However, there is a noticeable overhead in using DOM parsing software for this big files, mainly because the whole XML document has to be loaded in memory before constructing the parsing struct. 
+We choose, until figuring out a better way, to set the desired toolbar settings not using embedded `.xcu` files but by writing directly to the `registrymodifications.xcu` which is by default located to specific [paths](https://wiki.documentfoundation.org/UserProfile). This is a fairly large XML document depending on saved settings that holds each and every user profile detail. Specific `<item>` entries have to be added for a number toolbar settings, arising the need for XML editing. However, there is a noticeable overhead in using DOM parsing software for this big files, mainly because the whole XML document has to be loaded in memory before constructing the parsing struct. 
 LibreOfice developers surely faced this problem that led them to use SAX parsing for their operations. We can take advantage of this and add desired entries at the start of the document, avoiding loading it to memory. An example script in this contect is the following:
 
 ```python
@@ -87,11 +87,11 @@ with open('./inp', 'r') as f_in:
             f_out.write(line)
 ```   
 ### Building .oxt extension
-As we have already stated, an `.oxt` file is just a zip archive, so all we have to do is compress the aformentioned directories and files. We use a bash script (dir_to_oxt.sh) tailored for our file structure that mainly executes the following command:
+As we have already stated, an `.oxt` file is just a zip archive, so all we have to do is compress the aforementioned directories and files. We use a bash script (dir_to_oxt.sh) tailored for our file structure that mainly executes the following command:
 ```bash
 zip -r ../settings_loader.oxt ./*
 ``` 
-Finally, we can install/remove the extension either from the LibreOffice menu or by using unopkg:
+Finally, we can install/remove the extension either from the LibreOffice menu or by using `unopkg`:
 ```bash
 unopkg add –shared my_config_extension.oxt
 unopkg remove –shared my_config_extension.oxt
