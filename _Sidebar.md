@@ -13,6 +13,6 @@
   * [Managing text data through API](https://github.com/eellak/gsoc2018-librecust/wiki/Managing-text-data)
   * [Event Listeners](https://github.com/eellak/gsoc2018-librecust/wiki/Event-listeners)
 * Guides
-  * Autotext
-    * [Introduction](https://github.com/eellak/gsoc2018-librecust/wiki/AutoText) 
-    * [Description](https://github.com/eellak/gsoc2018-librecust/wiki/AutoText-Description)
+  * [Autotext](https://github.com/eellak/gsoc2018-librecust/wiki/AutoText) 
+  * [Law Addon](https://github.com/eellak/gsoc2018-librecust/wiki/LawAddon)
+  * [Page Numbering Addon](https://github.com/eellak/gsoc2018-librecust/wiki/PageNumbering)
