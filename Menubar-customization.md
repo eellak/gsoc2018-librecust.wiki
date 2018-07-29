@@ -1,7 +1,3 @@
----
-title: Menubar customization
-permalink: /docs/Menubar-customization/
----
 
 ### What is a menubar
 ![menubar](https://i.imgur.com/GGMgWPA.png)

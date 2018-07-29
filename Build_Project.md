@@ -1,7 +1,3 @@
----
-title: Build project
-permalink: /docs/Build_Project/
----
 
 ## Clone repo
 First of all, clone the latest version of the librecust project from the [Github repo](https://github.com/eellak/gsoc2018-librecust/tree/master/)

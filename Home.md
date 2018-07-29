@@ -1,7 +1,3 @@
----
-title: Home
-permalink: /docs/Home/
----
 
 Welcome to the gsoc2018-librecust wiki!
 

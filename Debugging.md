@@ -1,7 +1,3 @@
----
-title: Debugging
-permalink: /docs/Debugging/
----
 
 In this page, the steps relevant to debugging that where followed during the project are included. 
 

@@ -1,7 +1,3 @@
----
-title: Event listeners
-permalink: /docs/Event-listeners/
----
 
 In this page, the main methodology concerning LibreOffice event listeners is outlined. 
 

@@ -1,7 +1,3 @@
----
-title: Coding Workflow
-permalink: /docs/Coding-workflow/
----
 
 In this page, the setup of the environment used to develop a LibreOffice extension is outlined 
 
