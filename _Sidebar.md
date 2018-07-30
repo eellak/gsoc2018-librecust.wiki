@@ -1,4 +1,7 @@
 * [Home](https://github.com/eellak/gsoc2018-librecust/wiki)
+* Getting Started
+  * [Installation](https://github.com/eellak/gsoc2018-librecust/wiki/Installation)
+  * [Build Project](https://github.com/eellak/gsoc2018-librecust/wiki/Build-Project)
 * UI customization 
   * [Configuration Extension](https://github.com/eellak/gsoc2018-librecust/wiki/Configuration-extension)
   * [Icon Set configuration](https://github.com/eellak/gsoc2018-librecust/wiki/Icon-set-configuration)
