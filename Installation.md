@@ -18,7 +18,9 @@ For full Greek support (e.g. Dialogs, localization, UI locale...) the following 
 For full Greek support (e.g. Dialogs, localization, UI locale...) the following package is required:
 * libreoffice-l10n-el
 
-## Debian 
+## Installation
+
+### Debian 
 Add the package repository to apt:
 ```bash
 echo "deb https://eellak.github.io/gsoc2018-librecust/repos/apt/debian/ precise main" | sudo tee -a /etc/apt/sources.list
@@ -34,7 +36,7 @@ Install librecust package
 sudo apt install librecust
 ```
 
-## Arch
+### Arch
 Execute the interactive install.sh found at [install_script](https://github.com/eellak/gsoc2018-librecust/tree/master/install_script) directory:
 
 ```bash
